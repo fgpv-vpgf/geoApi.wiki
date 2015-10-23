@@ -10,7 +10,7 @@ Working with the Code
 * Adding a geoApi Section
 
 Project Architecture
-* Basemaps
+* [[Basemaps|Basemap Architecture]]
 * Other sections to be added
 
 Tests in geoApi
