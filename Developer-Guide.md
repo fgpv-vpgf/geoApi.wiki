@@ -15,4 +15,4 @@ Project Architecture
 
 Tests in geoApi
 
-List of ESRI Javascript API Classes in use
+[[List of ESRI Javascript API Classes in use|List of ESRI Javascript API Classes]]
