@@ -7,7 +7,7 @@ Working with the Code
 * Project Files Layout
 * Library Load Walkthrough
 * [[Adding an ESRI API Class|How to Add an ESRI API Class]]
-* Adding a geoApi Section
+* [[Adding a geoApi Section|How to Add a New Section to geoApi]]
 
 Project Architecture
 * [[Basemaps|Basemap Architecture]]
