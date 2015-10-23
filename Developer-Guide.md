@@ -5,7 +5,7 @@ API Doc Site
 
 Working with the Code
 * Project Files Layout
-* Library Load Walkthrough
+* [[Library Initialization Walkthrough|Library Initialization Walkthrough]]
 * [[Adding an ESRI API Class|How to Add an ESRI API Class]]
 * [[Adding a geoApi Section|How to Add a New Section to geoApi]]
 
