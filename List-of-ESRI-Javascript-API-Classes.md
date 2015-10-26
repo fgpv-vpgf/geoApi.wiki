@@ -3,3 +3,16 @@ This implementation of the geoApi is using ESRI's [Javascript API](https://devel
 * esri/dijit/Basemap
 * esri/dijit/BasemapGallery
 * esri/map
+
+Layers
+* esri/layers/FeatureLayer
+* esri/layers/GraphicsLayer
+* esri/layers/WMSLayer
+
+Layers (to be added)
+* esri/layers/ArcGISDynamicMapServiceLayer
+* esri/layers/WMSLayerInfo
+* esri/layers/ArcGISImageServiceLayer
+* esri/layers/ArcGISTiledMapServiceLayer
+* esri/layers/WebTiledLayer [WMTS support]
+* esri/layers/ImageParameters [support definition queries in Dynamic]
