@@ -11,12 +11,15 @@ If a  new "section" or file containing a specific function set needs to be added
 # Sample file
 ```
 /* Appropriate file level comments */
-module.exports = {
-    /* Appropriate function level comments */
-    makeMyFunction: function (esriBundle) {
-        return function(options) {          
-            //function logic here
-            return esriBundle.doSomething(options);
+module.exports = function (esriBundle) {
+        /* return object for use in index.js  */
+        return {
+            /* function level comments */
+            doSomething: function(options) {          
+                //function logic here
+                return esriBundle.doSomethingElse(options);
+            },
+            apiThing: esriBundle.apiThing
         }
     }
 }
