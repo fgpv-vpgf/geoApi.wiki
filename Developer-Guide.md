@@ -11,6 +11,7 @@ Working with the Code
 
 Project Architecture
 * [[Basemaps|Basemap Architecture]]
+* [[Projection|Projection Architecture]]
 * Other sections to be added
 
 Tests in geoApi
