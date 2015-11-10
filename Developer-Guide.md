@@ -10,6 +10,7 @@ Working with the Code
 * [[Adding a geoApi Section|How to Add a New Section to geoApi]]
 
 Project Architecture
+* [[Attribute Loader|Attribute Loader Architecture]]
 * [[Basemaps|Basemap Architecture]]
 * [[Layer|Layer Architecture]]
 * [[Projection|Projection Architecture]]
