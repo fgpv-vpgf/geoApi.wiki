@@ -14,6 +14,7 @@ Project Architecture
 * [[Basemaps|Basemap Architecture]]
 * [[Legend|Legend Architecture]]
 * [[Layer|Layer Architecture]]
+* [[Map Manager|Map Manager Architecture]]
 * [[Projection|Projection Architecture]]
 * Other sections to be added
 
