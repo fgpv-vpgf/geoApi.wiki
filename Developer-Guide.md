@@ -12,6 +12,7 @@ Working with the Code
 Project Architecture
 * [[Attribute Loader|Attribute Loader Architecture]]
 * [[Basemaps|Basemap Architecture]]
+* [[Legend|Legend Architecture]]
 * [[Layer|Layer Architecture]]
 * [[Projection|Projection Architecture]]
 * Other sections to be added
