@@ -12,8 +12,9 @@ Working with the Code
 Project Architecture
 * [[Attribute Loader|Attribute Loader Architecture]]
 * [[Basemaps|Basemap Architecture]]
-* [[Legend|Legend Architecture]]
 * [[Layer|Layer Architecture]]
+* [[Legend|Legend Architecture]]
+* [[Location Services|Location Services Architecture]]
 * [[Map Manager|Map Manager Architecture]]
 * [[Projection|Projection Architecture]]
 * Other sections to be added
