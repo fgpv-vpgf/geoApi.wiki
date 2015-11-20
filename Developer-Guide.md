@@ -20,5 +20,6 @@ Project Architecture
 * Other sections to be added
 
 Tests in geoApi
+* [[Jasmine Testing]]
 
 [[List of ESRI Javascript API Classes in use|List of ESRI Javascript API Classes]]
