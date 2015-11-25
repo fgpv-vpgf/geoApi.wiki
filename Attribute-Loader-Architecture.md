@@ -1,4 +1,4 @@
-Attribute Loader Architecture
+# General Architecture
 
 Attribute Loader section handles the downloading, transformation (if required), and packaging of attribute data for a layer.
 
@@ -10,13 +10,65 @@ Function input parameters (names, order, and format TBD)
 
 Output will be a promise (verify) that returns a set of attribute data when fulfilled.
 
-If a Feature Layer is passed in, the result will be a data set of attributes for that layer.  If a Dynamic Map Service Layer is passed in, a group of data sets for each leaf layer will be returned. Other layer types will return an error until support is written.
-
-The data set will be a JSON object that is keyed by object-id, with the attribute dictionary as the value.
-
-The group object for Dynamic Map Service Layers will be keyed by layer index, with the value being the data set for that layer. **TODO** revisit after development.
+If a Feature Layer is passed in, the result will be a data set of attributes for that layer.  If a Dynamic Map Service Layer is passed in, a group of data sets for each leaf layer will be returned.  There should be an option (config driven?) to suppress a given leaf layer of a Dynamic Map Service.  Other layer types will return an error until support is written.
 
 Data should be fetched from REST endpoints, going in batches that do not exceed the service's maximum record count.
+
+#Attribute Data Structure
+
+Structure for a layer's worth of features.  It contains
+* the attributes in an array.  One 'feature' per array element.  We use an array so that the datatables jquery plugin can access and filter on the data
+* an object that maps the object id to the attribute in the above array.  Used for fast lookups on individual features.
+* the object id field name
+* _optional_ the layer id this set belongs to
+* _optional_ the layer index this set belongs to
+
+Open to suggestions on things to add or change.  
+* The `features` array below is mimicked after the return structure that ArcGIS Server gives back.
+* In the example I put the array index in the `oidIndex` lookup. In reality we could also just put a pointer to the actual attribute object.
+
+```	
+{
+	"features": [
+		{
+			"attributes": {
+				"objectid": 23,
+				"name": "Bruce",
+				"age": 27
+			}
+		},
+		{
+			"attributes": {
+				"objectid": 41,
+				"name": "Boris",
+				"age": 29
+			}
+		}
+	],
+	"oidIndex": {
+		"23": 0,
+		"41": 1
+	},
+	"oid": "objectid",
+	"layerId": "<layerid>",
+	"layerIdx": 3
+}
+```	
+
+Dynamic Map Service Layers can have multiple constituent feature sets.  To support this, we want to bundle the above structure into another object that houses all attributes for a given layer.  Each attribute set is indexed by that layer's index in the service.  For consistency, should use this structure even if a layer only has one layer (open for debate).
+
+```	
+{	
+	"6": {
+		<instance of above structure>
+	},
+	"7": {
+		<instance of above structure>
+	}
+}
+```	
+
+# Optional Items
 
 _Optional Logic_: It has been noticed that getting large datasets from map services can be a slow process (the example used was 25,000 features with 27 attributes, one being a large text field).  Further research showed that if the attributes are put in a JSON file, the download & grid load is much quicker (in the same example, the difference was 1 minute vs 1 second).  It would be a nice enhancement to support this as an alternative means to download attributes.  A layer could have an optional config element specifying the JSON attribute file URL, and the attribute loader would target that if the config element exists.  This approach would only work for pre-defined maps; layers added on the fly by users would likely not have the option to specify and additional file path for attributes.
 
