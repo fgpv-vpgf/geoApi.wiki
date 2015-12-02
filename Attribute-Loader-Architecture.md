@@ -49,7 +49,7 @@ Open to suggestions on things to add or change.
 		"23": 0,
 		"41": 1
 	},
-	"oid": "objectid",
+	"oidField": "objectid",
 	"layerId": "<layerid>",
 	"layerIdx": 3
 }
