@@ -55,7 +55,7 @@ Open to suggestions on things to add or change.
 }
 ```	
 
-Dynamic Map Service Layers can have multiple constituent feature sets.  To support this, we want to bundle the above structure into another object that houses all attributes for a given layer.  Each attribute set is indexed by that layer's index in the service.  For consistency, should use this structure even if a layer only has one layer (open for debate).
+Dynamic Map Service Layers can have multiple constituent feature sets.  To support this, we want to bundle the above structure into another object that houses all attributes for a given layer.  Each attribute set is indexed by that layer's index in the service.  For consistency, should use this structure even if a layer only has one layer (this also applies to a feature layer).
 
 ```	
 {	
@@ -67,6 +67,24 @@ Dynamic Map Service Layers can have multiple constituent feature sets.  To suppo
 	}
 }
 ```	
+
+## Additional Parameters
+
+The attribute loader function can also accept parameters to specify the attributes that are downloaded (default value is all attributes) and to skip certain layers (useful in large Dynamic Map Service Layers).  The following object defines how these settings are passed to the function.  All object/fields are optional; if any are not specified, the default value is used. If a Group Layer index is set to be skipped, all child layers of that group will be skipped, regardless if skip settings exist for those layers.
+
+```
+{
+	"<layerindex a>": {
+		"skip": true
+	},
+	"<layerindex b>": {
+		"skip": false,
+		"attribs": "field3,field8,field11"
+	},
+	"<layerindex d>": {               
+	}
+}
+```
 
 # Optional Items
 
