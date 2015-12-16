@@ -23,3 +23,6 @@ Tests in geoApi
 * [[Jasmine Testing]]
 
 [[List of ESRI Javascript API Classes in use|List of ESRI Javascript API Classes]]
+
+Useful Resources
+* [How to use arrow functions](https://babeljs.io/docs/learn-es2015/#arrows-and-lexical-this)
