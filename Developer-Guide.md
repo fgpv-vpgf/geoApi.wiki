@@ -25,4 +25,4 @@ Tests in geoApi
 [[List of ESRI Javascript API Classes in use|List of ESRI Javascript API Classes]]
 
 Useful Resources
-* [How to use arrow functions](https://babeljs.io/docs/learn-es2015/#arrows-and-lexical-this)
+* [ECMAScript 6 Features](https://babeljs.io/docs/learn-es2015/)
