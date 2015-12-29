@@ -26,3 +26,4 @@ Tests in geoApi
 
 Useful Resources
 * [ECMAScript 6 Features](https://babeljs.io/docs/learn-es2015/)
+* [Config File Specification](http://160.106.65.239/redmine/issues/1277)
