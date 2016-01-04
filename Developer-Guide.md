@@ -12,6 +12,7 @@ Working with the Code
 Project Architecture
 * [[Attribute Loader|Attribute Loader Architecture]]
 * [[Basemaps|Basemap Architecture]]
+* [[Event Handlers]]
 * [[Layer|Layer Architecture]]
 * [[Legend|Legend Architecture]]
 * [[Location Services|Location Services Architecture]]
