@@ -1,7 +1,7 @@
 
 Objects in the ESRI Javascript API use Dojo `on` events to indicate when important things happen.  As we do not want the Dojo library to be exposed outside of `geoApi`, we provide a mechanism for a user to register event handlers that will get triggered when the Dojo events happen.
 
-Event handlers are assigned to a handler definition object ([[examples below|Event-Handlers-Examples]]) and passed into the `geoApi` to be registered against the Dojo events.  All handlers are optional.  Some event arguments are modified from the original dojo event arguments to either abstract specific API implementations or to make code more readable.
+Event handlers are assigned to a handler definition object ([[examples below|Event-Handlers#Examples]]) and passed into the `geoApi` to be registered against the Dojo events.  All handlers are optional.  Some event arguments are modified from the original dojo event arguments to either abstract specific API implementations or to make code more readable.
 
 TODO link to functions that perform the handler registration (map.wrapEvents, layer.wrapEvents).
 
