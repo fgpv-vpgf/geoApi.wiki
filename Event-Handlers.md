@@ -139,18 +139,20 @@ The `<fn>` placeholders denote where a caller would assign the custom handler fu
 ## Usage Example
 
 ``` 
-
+//log the map point that was clicked
 function mapClickHandler(evt) {
     console.log('Map clicked at screen co-ords');
     console.log(evt.screenPoint.x.toString() + ', ' + evt.screenPoint.y.toString());	
 }
 
+//make object that defines handler to trigger on the on the map.click event
 let eventHandlers = {
     map: {
 		click: mapClickHandler
 	}
 };
 
+//make the geoApi register our handlers for the map
 geoApi.map.wrapEvents(myMap, eventHandlers); 
 
 ```
