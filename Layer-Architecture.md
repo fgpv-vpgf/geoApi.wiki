@@ -13,4 +13,4 @@ The conversion of alternate file formats (GeoJSON, CSV, Shapefile, **TODO** add 
 * [csv2geojson](https://github.com/mapbox/csv2geojson.git) - converts CSV points to GeoJSON (surprising, I know!)
 * [Shapefile-js](https://github.com/calvinmetcalf/shapefile-js.git) - converts Shapefiles to GeoJSON
 
-We also provide a function that will apply handlers to the Dojo `on` events for ESRI layer objects, and have the handlers re-throw events that are more Angular friendly.  Events wrapped include `load`, `error`, `update-start`, `update-end`.  If it proves useful, we may add some extra event logic (e.g. a special loaded event that happens once after the first update-end event triggers). 
+We also provide a function that will link any provided event handlers to the Dojo `on` events for ESRI layer objects.  Events wrapped include `load`, `error`, `update-start`, `update-end`, `click`, `mouse-over`, `mouse-out`.  If it proves useful, we may add some extra event logic (e.g. a special loaded event that happens once after the first update-end event triggers). See the [[event handlers|Event Handlers]] page for more details
