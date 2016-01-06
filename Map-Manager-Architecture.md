@@ -9,4 +9,6 @@ The options for what the map will have will be part of the config object.  Map M
 
 **TODO** Add links to config structure documentation
 
+We also provide a function that will link any provided event handlers to the Dojo on events for an ESRI map object. Events wrapped include `click`, `extent-change`, `pan-end`, `pan-start`, `update-end`, `update-start`, `zoom-end`, `zoom-start`. See the [[event handlers|Event Handlers]] page for more details
+
 _Note_ we use the name MapManager to avoid confusion, as Map is a very common term in mapping APIs.
