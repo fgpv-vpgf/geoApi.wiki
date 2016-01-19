@@ -3,9 +3,11 @@ Objects in the ESRI Javascript API use Dojo `on` events to indicate when importa
 
 Event handlers are assigned to a handler definition object ([[examples below|Event-Handlers#examples]]) and passed into the `geoApi` to be registered against the Dojo events.  All handlers are optional.  Some event arguments are modified from the original dojo event arguments to either abstract specific API implementations or to make code more readable.
 
-TODO link to functions that perform the handler registration (map.wrapEvents, layer.wrapEvents).
+TODO link to function that perform the handler registration (events.wrapEvents).
 
 # Exposed Events
+
+If more events are required, contact your friendly developer.
 
 ## Map
 
@@ -153,6 +155,6 @@ let eventHandlers = {
 };
 
 //make the geoApi register our handlers for the map
-geoApi.map.wrapEvents(myMap, eventHandlers); 
+geoApi.events.wrapEvents(myMap, eventHandlers.map); 
 
 ```
