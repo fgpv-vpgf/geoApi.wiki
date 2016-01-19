@@ -16,6 +16,19 @@ Data should be fetched from REST endpoints, going in batches that do not exceed 
 
 #Attribute Data Structure
 
+Dynamic Map Service Layers can have multiple constituent feature sets.  To support this, we want to return a structure that can support multiple sets of attributes from sub-layers.  Each attribute set is indexed by that layer's index in the service.  For consistency, we use this structure even if a layer only has one layer (this also applies to a feature layer).
+
+```	
+{	
+	"6": {
+		<instance of above below>
+	},
+	"7": {
+		<instance of above below>
+	}
+}
+```	
+
 Structure for a layer's worth of features.  It contains
 * the attributes in an array.  One 'feature' per array element.  We use an array so that the datatables jquery plugin can access and filter on the data
 * an object that maps the object id to the attribute in the above array.  Used for fast lookups on individual features.
@@ -52,19 +65,6 @@ Open to suggestions on things to add or change.
 	"oidField": "objectid",
 	"layerId": "<layerid>",
 	"layerIdx": 3
-}
-```	
-
-Dynamic Map Service Layers can have multiple constituent feature sets.  To support this, we want to bundle the above structure into another object that houses all attributes for a given layer.  Each attribute set is indexed by that layer's index in the service.  For consistency, should use this structure even if a layer only has one layer (this also applies to a feature layer).
-
-```	
-{	
-	"6": {
-		<instance of above structure>
-	},
-	"7": {
-		<instance of above structure>
-	}
 }
 ```	
 
