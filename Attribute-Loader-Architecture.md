@@ -16,10 +16,12 @@ Data should be fetched from REST endpoints, going in batches that do not exceed 
 
 #Attribute Data Structure
 
-Dynamic Map Service Layers can have multiple constituent feature sets.  To support this, we want to return a structure that can support multiple sets of attributes from sub-layers.  Each attribute set is indexed by that layer's index in the service.  For consistency, we use this structure even if a layer only has one layer (this also applies to a feature layer).
+Dynamic Map Service Layers can have multiple constituent feature sets.  To support this, we want to return a structure that can support multiple sets of attributes from sub-layers.  Each attribute set is indexed by that layer's index in the service.  For consistency, we use this structure even if a layer only has one layer (this also applies to a feature layer). For ease of use, we also tack on the layerId and an array of indexes to the main object.
 
 ```	
 {	
+	"layerId": <layerId for layer>,
+	"indexes": ["6", "7"],
 	"6": {
 		<instance of above below>
 	},
