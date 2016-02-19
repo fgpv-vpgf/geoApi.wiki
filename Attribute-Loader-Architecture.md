@@ -33,6 +33,7 @@ Dynamic Map Service Layers can have multiple constituent feature sets.  To suppo
 
 Structure for a layer's worth of features.  It contains
 * the attributes in an array.  One 'feature' per array element.  We use an array so that the datatables jquery plugin can access and filter on the data
+* field definitions in an array. This is a copy of the [fields array](http://resources.arcgis.com/en/help/arcgis-rest-api/#/Layer_Table/02r3000000zr000000/) returned from ArcGIS Server. It contains names, types, and aliases.
 * an object that maps the object id to the attribute in the above array.  Used for fast lookups on individual features.
 * the object id field name
 * _optional_ the layer id this set belongs to
@@ -58,6 +59,22 @@ Open to suggestions on things to add or change.
 				"name": "Boris",
 				"age": 29
 			}
+		}
+	],
+	"fields: [
+		{
+			"name": "objectid", 
+			"type": "esriFieldTypeOID", 
+			"alias": "OBJECTID"
+		}, {
+			"name": "name", 
+			"type": "esriFieldTypeString", 
+			"alias": "My Name", 
+			"length": 255
+		}, {
+			"name": "age", 
+			"type": "esriFieldTypeInteger", 
+			"alias": "How old I am"
 		}
 	],
 	"oidIndex": {
