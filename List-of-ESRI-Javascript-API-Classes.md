@@ -10,6 +10,7 @@ Layers
 * esri/layers/FeatureLayer
 * esri/layers/GraphicsLayer
 * esri/layers/WMSLayer
+* esri/layers/LayerDrawingOptions
 
 Layers (to be added)
 * esri/layers/ArcGISDynamicMapServiceLayer
