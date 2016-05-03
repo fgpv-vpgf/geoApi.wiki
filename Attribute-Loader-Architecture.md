@@ -102,54 +102,6 @@ Structure for a layer's worth of features.  It contains
 * _optional_ the layer id this set belongs to
 * _optional_ the layer index this set belongs to
 
-Open to suggestions on things to add or change.  
-* The `features` array below is mimicked after the return structure that ArcGIS Server gives back.
-* In the example I put the array index in the `oidIndex` lookup. In reality we could also just put a pointer to the actual attribute object.
-
-```	
-{
-	"features": [
-		{
-			"attributes": {
-				"objectid": 23,
-				"name": "Bruce",
-				"age": 27
-			}
-		},
-		{
-			"attributes": {
-				"objectid": 41,
-				"name": "Boris",
-				"age": 29
-			}
-		}
-	],
-	"fields: [
-		{
-			"name": "objectid", 
-			"type": "esriFieldTypeOID", 
-			"alias": "OBJECTID"
-		}, {
-			"name": "name", 
-			"type": "esriFieldTypeString", 
-			"alias": "My Name", 
-			"length": 255
-		}, {
-			"name": "age", 
-			"type": "esriFieldTypeInteger", 
-			"alias": "How old I am"
-		}
-	],
-	"oidIndex": {
-		"23": 0,
-		"41": 1
-	},
-	"oidField": "objectid",
-	"layerId": "<layerid>",
-	"layerIdx": 3
-}
-```	
-
 ## Additional Parameters
 
 The attribute loader function can also accept parameters to specify the attributes that are downloaded (default value is all attributes) and to skip certain layers (useful in large Dynamic Map Service Layers).  The following object defines how these settings are passed to the function.  All object/fields are optional; if any are not specified, the default value is used. If a Group Layer index is set to be skipped, all child layers of that group will be skipped, regardless if skip settings exist for those layers.
