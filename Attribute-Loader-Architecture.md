@@ -6,7 +6,14 @@ We will support ESRI [Feature Layers](https://developers.arcgis.com/javascript/j
 
 Function input parameters (names, order, and format TBD)
 
-* Layer Object.  Current implementation will be an object that inherits from ESRI's base [Layer](https://developers.arcgis.com/javascript/jsapi/layer-amd.html) class.
+# Layer Object
+
+Dynamic Map Service Layers can have multiple constituent feature sets. To support this, we want to return a structure that can support multiple sets of attributes from sub-layers. 
+Each attribute set is indexed by that layer's index in the service.
+For consistency, we use this structure even if a layer only has one layer (this also applies to a feature layer).
+For ease of use, we also tack on the layerId and an array of indexes to the main object.
+
+Current implementation will be an object that inherits from ESRI's base [Layer](https://developers.arcgis.com/javascript/jsapi/layer-amd.html) class.
 
 Output will be a promise (verify) that returns a set of attribute data when fulfilled.
 
@@ -14,22 +21,78 @@ If a Feature Layer is passed in, the result will be a data set of attributes for
 
 Data should be fetched from REST endpoints, going in batches that do not exceed the service's maximum record count.
 
-#Attribute Data Structure
-
-Dynamic Map Service Layers can have multiple constituent feature sets.  To support this, we want to return a structure that can support multiple sets of attributes from sub-layers.  Each attribute set is indexed by that layer's index in the service.  For consistency, we use this structure even if a layer only has one layer (this also applies to a feature layer). For ease of use, we also tack on the layerId and an array of indexes to the main object.
-
-```	
-{	
-	"layerId": <layerId for layer>,
-	"indexes": ["6", "7"],
-	"6": {
-		<instance of above below>
-	},
-	"7": {
-		<instance of above below>
-	}
+```
+{
+    layerId: <layerId for layer>,
+    indexes: ["6", "7"],
+    "6": {
+        <instance of a layer package, see below>
+    },
+    "7": {
+        <instance of a layer package, see below>
+    }
 }
-```	
+```
+
+# Layer Package
+
+Contains information about a single server-side layer. DO NOT access the ._attribData property directly, use the function .getAttribs() instead.
+
+```
+{
+    "layerId": "<layerid>",
+    "featureIdx": 3,
+    "getAttribs": getAttribs(),
+    "_attribData": Promise(
+        <instance of a attribute data object, see below>
+    ),
+    "layerData":  Promise(
+        <instance of a layer data object, see below>
+    )
+}
+```
+
+# Attribute Data Structure
+
+Contains the attribute data as an array, and an index mapping object id to array position
+
+```
+{
+    "features": [
+        {
+            "attributes": {
+                "objectid": 23,
+                "name": "Bruce",
+                "age": 27
+            }
+        },
+        ...
+    ],
+        "oidIndex": {
+        "23": 0,
+        ...
+    }
+}
+```
+
+# Layer Data Structure
+
+Contains information describing the server-side layer
+
+```
+{
+    "fields: [
+        {
+            "name": "objectid",
+            "type": "esriFieldTypeOID",
+            "alias": "OBJECTID"
+        },
+        ...
+    ],
+    "oidField": "objectid",
+    "renderer": {...}
+}
+```
 
 Structure for a layer's worth of features.  It contains
 * the attributes in an array.  One 'feature' per array element.  We use an array so that the datatables jquery plugin can access and filter on the data
