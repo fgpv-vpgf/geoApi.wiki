@@ -20,8 +20,6 @@ In general, asynchronous methods will now return a `Promise` instead of a `Defer
 
 # Map
 
-Constructor appears the same.
-
 `layers` property instead of split between feature-based and image based layers.  The basemap is no longer in the stack and is in it's own special world.
 
 `addLayer()` and `addLayers()` are now `layers.add()`, `layers.addMany()`, or `map.addMany()`
