@@ -102,3 +102,9 @@ No Longer Supported
 * `graphic.getShape()`
 
 See [Functionality Matrix](https://developers.arcgis.com/javascript/latest/guide/functionality-matrix/index.html) and [Migration Guide](https://developers.arcgis.com/javascript/latest/guide/migrating/index.html) for more info.
+
+# Timelines
+
+Taken from [Version 4.1 Release Announcement Comments](https://blogs.esri.com/esri/arcgis/2016/09/22/arcgis-api-for-javascript-4-1-released/):
+
+> 3.x will be covered by technical support through 2020. Our goal is to get close [to feature parity] by Q3 2017, and finish other critical functionality towards the end of 2017
