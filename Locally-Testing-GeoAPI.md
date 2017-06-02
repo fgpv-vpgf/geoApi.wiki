@@ -32,7 +32,7 @@ geoapi('http://js.arcgis.com/3.14/', window).then(function (api) {
     var map = new eb.Map(document.getElementById('map'), { basemap: 'topo', zoom: 7, center: [-110, 55] });
     map.addLayer(layerRec._layer);
     console.log('inspect proxy', proxy);
-	console.log('inspect map', map);
+    console.log('inspect map', map);
 });
 ```
 
