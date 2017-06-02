@@ -7,7 +7,7 @@ Now that we are migrating to `webpack`, the process is a bit more involved.
 * Create a javascript file to contain the test
 * At the top of the file, have the line `import geoapi from '../src/index';`. The path should be relative from the current file to the `index.js` file in the `src` folder.
 * The javascript file will work in concert with the file [samples\blank.html](https://github.com/fgpv-vpgf/fgpv-vpgf/blob/develop/src/content/samples/blank.tpl) in the viewer.
-* You can add html content to the testing instance of `blank.html` by using jquery to insert stuff (e.g. `$('head').append(` and `$('body').append(`
+* You can add html content to the testing instance of `blank.html` by using jquery to insert stuff (e.g. `$('head').append()` and `$('body').append()`
 * Put your test javascript in the `then()` function of the `geoapi` module loader.
 
 Basic sample of a test file to illustrate the above:
@@ -22,7 +22,7 @@ $('body').append(`
 `);
 
 geoapi('http://js.arcgis.com/3.14/', window).then(function (api) {
-	// test logic
+    // test logic
 
     api.debug(true);
     var layerRec = api.layer.createDynamicRecord(getConfig());
