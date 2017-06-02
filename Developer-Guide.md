@@ -3,13 +3,16 @@ Table of Contents will be here (links to other sections)
 
 API Doc Site
 
-Working with the Code
+## Working with the Code
 * Project Files Layout
 * [[Library Initialization Walkthrough|Library Initialization Walkthrough]]
 * [[Adding an ESRI API Class|How to Add an ESRI API Class]]
 * [[Adding a geoApi Section|How to Add a New Section to geoApi]]
 
-Project Architecture
+## Project Architecture
+
+Most of this is obsolete. Read with caution
+
 * [[Attribute Loader|Attribute Loader Architecture]]
 * [[Basemaps|Basemap Architecture]]
 * [[Event Handlers]]
@@ -20,7 +23,8 @@ Project Architecture
 * [[Projection|Projection Architecture]]
 * Other sections to be added
 
-Tests in geoApi
+## Tests in geoApi
+* [[Locally Testing GeoAPI]]
 * [[Jasmine Testing]]
 
 [[List of ESRI Javascript API Classes in use|List of ESRI Javascript API Classes]]
