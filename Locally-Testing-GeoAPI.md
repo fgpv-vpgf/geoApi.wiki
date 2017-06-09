@@ -40,7 +40,7 @@ geoapi('http://js.arcgis.com/3.14/', window).then(function (api) {
 
 * Temporarily change the `package.json` file in geoApi. Give the `main` property a new value of the path to your test file (e.g. `test/my-test.js`).
 	* Remember to change this back before pushing your work to the main repo.
-* Open a console for the viewer. Run `npm run serve -- --env.geoLocal`
+* Open a console for the viewer (not the geoApi library). Run `npm run serve -- --env.geoLocal`
 	* If your geoApi git repo is not in an adjacent folder to your viewer, or not named `geoApi`, then use `npm run serve -- --env.geoLocal="absolute/path/to/geoApi"`
 * Once webpack has finished and the test server is running, browse to `http://localhost:6001/build/samples/blank.html` and have fun testing.
 * Note that currently you will see an Uncaught error about geoApi not being a function. You can ignore this.
