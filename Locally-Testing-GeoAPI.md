@@ -44,3 +44,4 @@ geoapi('http://js.arcgis.com/3.14/', window).then(function (api) {
 	* If your geoApi git repo is not in an adjacent folder to your viewer, or not named `geoApi`, then use `npm run serve -- --env.geoLocal="absolute/path/to/geoApi"`
 * Once webpack has finished and the test server is running, browse to `http://localhost:6001/samples/blank.html` and have fun testing.
 * Note that currently you will see an Uncaught error about geoApi not being a function. You can ignore this.
+* If you encounter the error `Error: Couldn't find preset "es2015" relative to directory`, you need to execute `npm install` in your geoApi folder.
